@@ -1,0 +1,21 @@
+[project]
+name = "refusal-direction"
+version = "0.1.0"
+description = "Replikation von 'Refusal in LLMs is mediated by a single direction' (Arditi et al. 2024)"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.4",
+    "transformers>=4.45",
+    "accelerate",
+    "datasets",
+    "pandas",
+    "matplotlib",
+    "tqdm",
+]
+
+[tool.setuptools]
+packages = ["refusal"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
