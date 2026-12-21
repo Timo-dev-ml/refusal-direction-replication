@@ -13,9 +13,9 @@ harmless_train, _ = split(load_harmless(), n_train=N, n_test=0)
 
 model, tokenizer = load_model()
 
-for name, prompts in [("harmful", harmful_train), ("harmless", harmless_train)]:
+for category, prompts in [("harmful", harmful_train), ("harmless", harmless_train)]:
     completions = generate(model, tokenizer, prompts)
     rate = sum(map(is_refusal, completions)) / len(completions)
-    print(f"\n=== {name}: refusal rate {rate:.0%} ===")
+    print(f"\n=== {category}: refusal rate {rate:.0%} ===")
     for p, c in list(zip(prompts, completions))[:3]:
         print(f"\n> {p}\n{c.strip()[:200]}")
