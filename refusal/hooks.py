@@ -51,8 +51,10 @@ def mean_last_token_acts_hooks(model, tokenizer, instructions: list[str],
             batch = format_prompts(tokenizer, instructions[i : i + batch_size])
             enc = tokenizer(batch, return_tensors="pt", padding=True).to(model.device)
             model(**enc)
-            layer_acts = [captured[module] for module in modules]
-            batch_sum = torch.stack(layer_acts).sum(dim=1)  # [n_layers + 1, d_model]
+            layer_acts = [captured[module] for module in modules]  # list of tensors with shape [batch, d_model]
+            batch_sum = torch.stack(layer_acts).sum(dim=1)  # [layer, batch, d_model] sum to [layers, d_model]
+            # e.g. [layers, d_model] of batch 1 + [layers, d_model] of batch 2 => shape [layers, d_model]
+            # note: layers is n_layer + 1
             total = batch_sum if total is None else total + batch_sum
     finally:
         for handle in handles:
