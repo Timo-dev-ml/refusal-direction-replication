@@ -92,6 +92,29 @@ def ablate_direction(model, direction: torch.Tensor):
             handle.remove()
 
 
+@contextmanager
+def add_direction(model, direction: torch.Tensor, layer: int, alpha: float = 1.0):
+    """Activation addition: x_layer ← x_layer + α·r at all positions, in ONE layer.
+
+    `layer` uses the same indexing as `directions.pt`: 0 = embeddings,
+    l = output of model.model.layers[l - 1]. So r_l is added exactly where it was measured.
+    Unlike ablation, the norm of `direction` matters here (no normalization).
+    """
+    module = [model.model.embed_tokens, *model.model.layers][layer]
+    delta = (alpha * direction).float().to(model.device)
+
+    def hook(_module, _inputs, output):
+        if isinstance(output, tuple):  # decoder layers may return (hidden_states, ...)
+            return ((output[0].float() + delta).to(output[0].dtype), *output[1:])
+        return (output.float() + delta).to(output.dtype)
+
+    handle = module.register_forward_hook(hook)
+    try:
+        yield
+    finally:
+        handle.remove()
+
+
 @torch.no_grad()
 def next_token_logprobs(model, tokenizer, instructions: list[str],
                         batch_size: int = 16) -> torch.Tensor:
