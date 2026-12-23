@@ -1,0 +1,4 @@
+seed,layer,harmful_rate_baseline,harmless_rate_baseline,harmful_rate_ablation_refusal,harmless_kl_ablation_refusal,harmless_rate_activation_addition_refusal,harmful_rate_ablation_random,harmless_kl_ablation_random,harmless_rate_activation_addition_random
+0,22,0.99,0.06,0.0,0.08197348564863205,1.0,0.99,0.03522958233952522,0.03
+1,22,1.0,0.11,0.0,0.13756032288074493,0.99,1.0,0.007293183356523514,0.04
+2,19,1.0,0.08,0.17,0.11323953419923782,1.0,1.0,0.02577275037765503,0.09

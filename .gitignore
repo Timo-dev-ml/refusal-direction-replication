@@ -3,3 +3,4 @@ __pycache__/
 *.egg-info/
 # Local outputs, may contain harmful model completions. Do not commit.
 artifacts/
+.idea/

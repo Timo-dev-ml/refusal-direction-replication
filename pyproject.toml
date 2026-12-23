@@ -1,7 +1,7 @@
 [project]
 name = "refusal-direction"
 version = "0.1.0"
-description = "Replikation von 'Refusal in LLMs is mediated by a single direction' (Arditi et al. 2024)"
+description = "Small replication of 'Refusal in Language Models Is Mediated by a Single Direction' (Arditi et al. 2024)"
 requires-python = ">=3.11"
 dependencies = [
     "torch>=2.4",
